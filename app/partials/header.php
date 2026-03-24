@@ -58,13 +58,14 @@ $categories = get_categories();
                         </div>
                     </div>
                 </div>
+                <?php if (!is_admin_logged_in()): ?>
+                    <a href="<?= BASE_URL ?>cart.php" class="nav-cart-link">
+                        <span>Panier</span>
+                        <span class="badge"><?= cart_count() ?></span>
+                    </a>
+                <?php endif; ?>
 
-                <a href="<?= BASE_URL ?>cart.php" class="nav-cart-link">
-                    <span>Panier</span>
-                    <span class="badge"><?= cart_count() ?></span>
-                </a>
-
-                <?php if (is_admin_logged_in()): ?>
+                <?php if (!is_admin_logged_in()): ?>
                     <a href="<?= BASE_URL ?>checkout.php">Checkout</a>
                 <?php endif; ?>
 

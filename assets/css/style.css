@@ -737,3 +737,8 @@ textarea {
   width: 100%;
   justify-content: center;
 }
+
+.form-grid .btn {
+  width: 100%;
+  justify-content: center;
+}
