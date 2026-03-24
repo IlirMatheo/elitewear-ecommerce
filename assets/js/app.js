@@ -6,3 +6,4 @@ if (toggle && links) {
     links.classList.toggle('open');
   });
 }
+

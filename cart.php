@@ -18,11 +18,18 @@ require_once __DIR__ . '/app/partials/header.php';
             <?php foreach ($cart as $item): ?>
                 <div class="cart-item">
                     <img src="<?= e($item['image_url']) ?>" alt="<?= e($item['name']) ?>">
+
                     <div>
                         <h3 style="margin:0 0 6px;"><?= e($item['name']) ?></h3>
-                        <div style="color:#6f6f6f;">Quantité : <?= (int)$item['quantity'] ?></div>
+                        <div style="color:#6f6f6f;">Prix unitaire : <?= number_format((float)$item['price'], 2, ',', ' ') ?> €</div>
                     </div>
-                    <div class="price"><?= number_format((float)$item['price'], 2, ',', ' ') ?> €</div>
+
+                    <form class="cart-qty-form" method="post" action="<?= BASE_URL ?>update_cart.php">
+                        <input type="hidden" name="product_id" value="<?= (int)$item['id'] ?>">
+                        <input class="input cart-qty-input" type="number" name="quantity" min="1" value="<?= (int)$item['quantity'] ?>">
+                        <button class="btn btn-outline" type="submit">Mettre à jour</button>
+                    </form>
+
                     <div>
                         <a class="btn btn-outline" href="<?= BASE_URL ?>remove_from_cart.php?id=<?= (int)$item['id'] ?>">Supprimer</a>
                     </div>

@@ -1,6 +1,9 @@
 <?php
 require_once __DIR__ . '/../app/functions.php';
+require_admin();
+
 $products = get_products();
+
 require_once __DIR__ . '/../app/partials/header.php';
 ?>
 
@@ -22,12 +25,12 @@ require_once __DIR__ . '/../app/partials/header.php';
             <tbody>
                 <?php foreach ($products as $product): ?>
                     <tr>
-                        <td><?= (int)$product['id'] ?></td>
+                        <td><?= (int) $product['id'] ?></td>
                         <td><?= e($product['name']) ?></td>
                         <td><?= e($product['brand']) ?></td>
                         <td><?= e($product['category_name']) ?></td>
-                        <td><?= number_format((float)$product['price'], 2, ',', ' ') ?> €</td>
-                        <td><?= (int)$product['stock'] ?></td>
+                        <td><?= number_format((float) $product['price'], 2, ',', ' ') ?> €</td>
+                        <td><?= (int) $product['stock'] ?></td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>

@@ -7,7 +7,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password = $_POST['password'] ?? '';
 
     if ($name === '' || $email === '' || $password === '') {
-        set_flash('Tous les champs sont obligatoires.');
+        set_flash('Tous les champs sont obligatoires.', 'error');
         redirect('register.php');
     }
 
@@ -17,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $exists = $stmt->get_result()->fetch_assoc();
 
     if ($exists) {
-        set_flash('Cet email existe déjà.');
+        set_flash('Cet email existe déjà.', 'error');
         redirect('register.php');
     }
 
@@ -32,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'email' => $email,
     ];
 
-    set_flash('Compte créé avec succès.');
+    set_flash('Compte créé avec succès.', 'success');
     redirect('index.php');
 }
 
