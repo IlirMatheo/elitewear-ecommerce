@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../app/functions.php';
+require_once '../app/functions.php';
 require_admin();
 
 $categories = get_categories();
@@ -51,10 +51,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $stmt->execute();
 
     set_flash('Produit ajouté avec succès.', 'success');
-    redirect('admin/products.php');
+    // Trouve la ligne de redirection après le succès de l'ajout
+    // Et remplace-la par :
+    header('Location: /elitewear/public/admin/gerer');
+    exit;
 }
 
-require_once __DIR__ . '/../app/partials/header.php';
+require_once '../app/partials/header.php';
 ?>
 
 <section class="container">
@@ -89,4 +92,4 @@ require_once __DIR__ . '/../app/partials/header.php';
     </div>
 </section>
 
-<?php require_once __DIR__ . '/../app/partials/footer.php'; ?>
+<?php require_once '../app/partials/footer.php'; ?>

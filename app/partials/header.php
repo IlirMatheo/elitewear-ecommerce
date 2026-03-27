@@ -1,6 +1,8 @@
 <?php
 $flash = get_flash();
 $categories = get_categories();
+// On définit une base propre pour les liens si elle n'existe pas déjà
+$url_base = "/elitewear/public";
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -9,8 +11,7 @@ $categories = get_categories();
     <meta charset="UTF-8">
     <title>EliteWear</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <link rel="stylesheet" href="<?= BASE_URL ?>assets/css/style.css">
+    <link rel="stylesheet" href="<?= $url_base ?>/assets/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
@@ -18,24 +19,24 @@ $categories = get_categories();
 
     <header class="site-header">
         <div class="container nav">
-            <a class="logo" href="<?= BASE_URL ?>index.php">ELITEWEAR</a>
+            <a class="logo" href="<?= $url_base ?>/">ELITEWEAR</a>
 
             <button class="menu-toggle" id="menuToggle">☰</button>
 
             <nav class="nav-links" id="navLinks">
-                <a href="<?= BASE_URL ?>index.php">Accueil</a>
+                <a href="<?= $url_base ?>/">Accueil</a>
 
                 <div class="nav-item-with-dropdown">
-                    <a href="<?= BASE_URL ?>shop.php">Boutique</a>
+                    <a href="<?= $url_base ?>/boutique">Boutique</a>
 
                     <div class="nav-dropdown">
                         <div class="nav-dropdown-inner">
                             <div class="nav-dropdown-column">
                                 <h4>Catégories</h4>
-                                <a href="<?= BASE_URL ?>shop.php">Tous les produits</a>
+                                <a href="<?= $url_base ?>/boutique">Tous les produits</a>
 
                                 <?php foreach ($categories as $category): ?>
-                                    <a href="<?= BASE_URL ?>shop.php?category=<?= (int) $category['id'] ?>">
+                                    <a href="<?= $url_base ?>/boutique?category=<?= (int) $category['id'] ?>">
                                         <?= e($category['name']) ?>
                                     </a>
                                 <?php endforeach; ?>
@@ -43,41 +44,42 @@ $categories = get_categories();
 
                             <div class="nav-dropdown-column">
                                 <h4>Collections</h4>
-                                <a href="<?= BASE_URL ?>shop.php?category=1">Sneakers</a>
-                                <a href="<?= BASE_URL ?>shop.php?category=2">Vêtements</a>
-                                <a href="<?= BASE_URL ?>shop.php?category=3">Montres</a>
-                                <a href="<?= BASE_URL ?>shop.php?category=4">Accessoires</a>
+                                <a href="<?= $url_base ?>/boutique?category=1">Sneakers</a>
+                                <a href="<?= $url_base ?>/boutique?category=2">Vêtements</a>
+                                <a href="<?= $url_base ?>/boutique?category=3">Montres</a>
+                                <a href="<?= $url_base ?>/boutique?category=4">Accessoires</a>
                             </div>
 
                             <div class="nav-dropdown-column">
                                 <h4>Explorer</h4>
-                                <a href="<?= BASE_URL ?>shop.php">Nouveautés</a>
-                                <a href="<?= BASE_URL ?>shop.php">Meilleures ventes</a>
-                                <a href="<?= BASE_URL ?>shop.php">Sélection premium</a>
+                                <a href="<?= $url_base ?>/boutique">Nouveautés</a>
+                                <a href="<?= $url_base ?>/boutique">Meilleures ventes</a>
+                                <a href="<?= $url_base ?>/boutique">Sélection premium</a>
                             </div>
                         </div>
                     </div>
                 </div>
+
                 <?php if (!is_admin_logged_in()): ?>
-                    <a href="<?= BASE_URL ?>cart.php" class="nav-cart-link">
+                    <a href="<?= $url_base ?>/panier" class="nav-cart-link">
                         <span>Panier</span>
                         <span class="badge"><?= cart_count() ?></span>
                     </a>
                 <?php endif; ?>
 
-                <?php if (!is_admin_logged_in()): ?>
-                    <a href="<?= BASE_URL ?>checkout.php">Checkout</a>
+                <?php if (!is_admin_logged_in() && cart_count() > 0): ?>
+                    <a href="<?= $url_base ?>/panier">Checkout</a>
                 <?php endif; ?>
 
                 <?php if (is_logged_in() || is_admin_logged_in()): ?>
-                    <a href="<?= BASE_URL ?>logout.php">Déconnexion</a>
+                    <a href="<?= $url_base ?>/deconnexion">Déconnexion</a>
                 <?php else: ?>
-                    <a href="<?= BASE_URL ?>login.php">Connexion</a>
-                    <a href="<?= BASE_URL ?>register.php">Inscription</a>
+                    <a href="<?= $url_base ?>/connexion">Connexion</a>
+                    <a href="<?= $url_base ?>/inscription">Inscription</a>
                 <?php endif; ?>
 
                 <?php if (is_admin_logged_in()): ?>
-                    <a href="<?= BASE_URL ?>admin/index.php">Admin</a>
+                    <a href="<?= $url_base ?>/gestion/admin">Admin</a>
                 <?php endif; ?>
             </nav>
         </div>
@@ -85,9 +87,7 @@ $categories = get_categories();
 
     <?php if ($flash): ?>
         <div class="container">
-            <div class="flash <?=
-                (($flash['type'] ?? 'success') === 'error') ? 'flash-error' : 'flash-success'
-                ?>">
+            <div class="flash <?= (($flash['type'] ?? 'success') === 'error') ? 'flash-error' : 'flash-success' ?>">
                 <?= e($flash['message'] ?? '') ?>
             </div>
         </div>

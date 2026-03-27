@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../app/functions.php';
+require_once '../app/functions.php';
 require_admin();
 
 $id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
@@ -34,7 +34,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $imageUrl === ''
     ) {
         set_flash('Tous les champs obligatoires doivent être remplis.', 'error');
-        redirect('admin/product_edit.php?id=' . $id);
+        header('Location: /elitewear/public/admin/modifier?id=' . $id);
+        exit;
     }
 
     $stmt = db()->prepare("
@@ -59,10 +60,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $stmt->execute();
 
     set_flash('Produit modifié avec succès.', 'success');
-    redirect('admin/products.php');
+    header('Location: /elitewear/public/admin/gerer');
+    exit;
 }
 
-require_once __DIR__ . '/../app/partials/header.php';
+require_once '../app/partials/header.php';
 ?>
 
 <section class="container">
@@ -100,4 +102,4 @@ require_once __DIR__ . '/../app/partials/header.php';
     </div>
 </section>
 
-<?php require_once __DIR__ . '/../app/partials/footer.php'; ?>
+<?php require_once '../app/partials/footer.php'; ?>

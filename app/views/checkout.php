@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/app/functions.php';
+require_once __DIR__ . '/../app/functions.php';
 require_login();
 
 $cart = $_SESSION['cart'] ?? [];
@@ -23,10 +23,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $stmtItem = db()->prepare("INSERT INTO order_items (order_id, product_id, quantity, unit_price) VALUES (?, ?, ?, ?)");
 
     foreach ($cart as $item) {
-        $orderIdInt = (int)$orderId;
-        $productId = (int)$item['id'];
-        $quantity = (int)$item['quantity'];
-        $price = (float)$item['price'];
+        $orderIdInt = (int) $orderId;
+        $productId = (int) $item['id'];
+        $quantity = (int) $item['quantity'];
+        $price = (float) $item['price'];
         $stmtItem->bind_param('iiid', $orderIdInt, $productId, $quantity, $price);
         $stmtItem->execute();
     }
@@ -36,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     redirect('index.php');
 }
 
-require_once __DIR__ . '/app/partials/header.php';
+require_once __DIR__ . '/../app/partials/header.php';
 ?>
 
 <section class="container">
@@ -52,4 +52,4 @@ require_once __DIR__ . '/app/partials/header.php';
     </div>
 </section>
 
-<?php require_once __DIR__ . '/app/partials/footer.php'; ?>
+<?php require_once __DIR__ . '/../app/partials/footer.php'; ?>

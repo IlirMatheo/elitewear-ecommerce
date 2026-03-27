@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../app/functions.php';
+require_once '../app/functions.php';
 require_admin();
 
 $id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
@@ -42,5 +42,6 @@ if ($id > 0) {
 } else {
     set_flash('Produit introuvable.', 'error');
 }
-
-redirect('admin/products.php');
+// Au lieu de redirect('admin/products.php');
+header('Location: /elitewear/public/admin/gerer');
+exit;

@@ -1,9 +1,9 @@
 <?php
-require_once __DIR__ . '/../app/functions.php';
+require_once '../app/functions.php';
 require_admin();
 
 $products = get_products();
-require_once __DIR__ . '/../app/partials/header.php';
+require_once '../app/partials/header.php';
 ?>
 
 <section class="container">
@@ -13,7 +13,7 @@ require_once __DIR__ . '/../app/partials/header.php';
             <p class="page-subtitle">Liste des produits de la boutique.</p>
         </div>
 
-        <a class="btn" href="<?= BASE_URL ?>admin/product_create.php">Ajouter un produit</a>
+        <a class="btn" href="<?= $url_base ?>/admin/ajouter">Ajouter un produit</a>
     </div>
 
     <div class="admin-card">
@@ -46,8 +46,8 @@ require_once __DIR__ . '/../app/partials/header.php';
                         <td>
                             <div style="display:flex; gap:8px; flex-wrap:wrap;">
                                 <a class="btn btn-outline"
-                                    href="<?= BASE_URL ?>admin/product_edit.php?id=<?= (int) $product['id'] ?>">Modifier</a>
-                                <a class="btn" href="<?= BASE_URL ?>admin/product_delete.php?id=<?= (int) $product['id'] ?>"
+                                    href="<?= $url_base ?>/admin/modifier?id=<?= (int) $product['id'] ?>">Modifier</a>
+                                <a class="btn" href="<?= $url_base ?>/admin/delete?id=<?= (int) $product['id'] ?>"
                                     onclick="return confirm('Supprimer ce produit ?');">
                                     Supprimer
                                 </a>
@@ -60,4 +60,4 @@ require_once __DIR__ . '/../app/partials/header.php';
     </div>
 </section>
 
-<?php require_once __DIR__ . '/../app/partials/footer.php'; ?>
+<?php require_once '../app/partials/footer.php'; ?>

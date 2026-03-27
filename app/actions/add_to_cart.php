@@ -1,8 +1,6 @@
 <?php
-require_once __DIR__ . '/app/functions.php';
-
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    redirect('shop.php');
+    header('Location: /elitewear/public/boutique');
 }
 
 $productId = (int) ($_POST['product_id'] ?? 0);
@@ -12,9 +10,9 @@ $product = get_product($productId);
 
 if (!$product) {
     set_flash('Produit introuvable.');
-    redirect('shop.php');
+    header('Location: /elitewear/public/boutique');
 }
 
 add_to_cart_session($product, $quantity);
 set_flash('Produit ajouté au panier.');
-redirect('shop.php');
+header('Location: /elitewear/public/boutique');

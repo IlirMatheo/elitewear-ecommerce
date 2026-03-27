@@ -1,0 +1,16 @@
+# 1. Empêcher de voir la liste des fichiers si index.php est absent
+Options -Indexes
+
+# 2. Activer le moteur de réécriture
+RewriteEngine On
+
+# 3. Définir le chemin de base (très important sur XAMPP)
+RewriteBase /elitewear/public/
+
+# 4. Si le fichier existe (ex: une image ou un .css), on le laisse passer
+RewriteCond %{REQUEST_FILENAME} !-f
+# 5. Si le dossier existe, on le laisse passer
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# 6. Sinon, on envoie TOUT vers index.php
+RewriteRule ^(.*)$ index.php [L,QSA]

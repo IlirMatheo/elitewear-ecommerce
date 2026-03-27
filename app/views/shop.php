@@ -1,7 +1,6 @@
 <?php
-require_once __DIR__ . '/app/functions.php';
 
-$categoryId = isset($_GET['category']) ? (int)$_GET['category'] : 0;
+$categoryId = isset($_GET['category']) ? (int) $_GET['category'] : 0;
 $search = trim($_GET['search'] ?? '');
 
 $selectedCategories = [];
@@ -12,7 +11,7 @@ if ($categoryId > 0) {
 $products = get_products($selectedCategories, $search);
 $categories = get_categories();
 
-require_once __DIR__ . '/app/partials/header.php';
+require_once __DIR__ . '/../partials/header.php';
 ?>
 
 <section class="container">
@@ -20,13 +19,11 @@ require_once __DIR__ . '/app/partials/header.php';
     <p class="page-subtitle">Explore la collection EliteWear : vêtements premium, sneakers, montres et accessoires.</p>
 
     <div class="shop-categories-bar">
-        <a class="shop-category-link <?= $categoryId === 0 ? 'active' : '' ?>" href="<?= BASE_URL ?>shop.php">Tous</a>
+        <a class="shop-category-link <?= $categoryId === 0 ? 'active' : '' ?>" href="<?= $url_base ?>/boutique">Tous</a>
 
         <?php foreach ($categories as $category): ?>
-            <a
-                class="shop-category-link <?= $categoryId === (int)$category['id'] ? 'active' : '' ?>"
-                href="<?= BASE_URL ?>shop.php?category=<?= (int)$category['id'] ?>"
-            >
+            <a class=" shop-category-link <?= $categoryId === (int) $category['id'] ? 'active' : '' ?>"
+                href="<?= $url_base ?>/boutique?category=<?= (int) $category['id'] ?>">
                 <?= e($category['name']) ?>
             </a>
         <?php endforeach; ?>
@@ -37,13 +34,8 @@ require_once __DIR__ . '/app/partials/header.php';
             <input type="hidden" name="category" value="<?= $categoryId ?>">
         <?php endif; ?>
 
-        <input
-            class="input"
-            type="text"
-            name="search"
-            placeholder="Rechercher un produit, une marque..."
-            value="<?= e($search) ?>"
-        >
+        <input class="input" type="text" name="search" placeholder="Rechercher un produit, une marque..."
+            value="<?= e($search) ?>">
 
         <div></div>
 
@@ -56,7 +48,7 @@ require_once __DIR__ . '/app/partials/header.php';
         <div class="products-grid products-grid-compact">
             <?php foreach ($products as $product): ?>
                 <article class="card card-compact">
-                    <a class="card-image card-image-compact" href="<?= BASE_URL ?>product.php?id=<?= (int)$product['id'] ?>">
+                    <a class="card-image card-image-compact" href="<?= $url_base ?>/produit?id=<?= (int) $product['id'] ?>">
                         <img src="<?= e($product['image_url']) ?>" alt="<?= e($product['name']) ?>">
                     </a>
 
@@ -66,8 +58,9 @@ require_once __DIR__ . '/app/partials/header.php';
                         <p class="card-desc"><?= e($product['short_description']) ?></p>
 
                         <div class="price-row price-row-compact">
-                            <span class="price"><?= number_format((float)$product['price'], 2, ',', ' ') ?> €</span>
-                            <a class="product-link" href="<?= BASE_URL ?>product.php?id=<?= (int)$product['id'] ?>">Voir le produit</a>
+                            <span class="price"><?= number_format((float) $product['price'], 2, ',', ' ') ?> €</span>
+                            <a class="product-link" href="<?= $url_base ?>/produit?id=<?= (int) $product['id'] ?>">Voir le
+                                produit</a>
                         </div>
                     </div>
                 </article>
@@ -76,4 +69,4 @@ require_once __DIR__ . '/app/partials/header.php';
     <?php endif; ?>
 </section>
 
-<?php require_once __DIR__ . '/app/partials/footer.php'; ?>
+<?php require_once __DIR__ . '/../partials/footer.php'; ?>

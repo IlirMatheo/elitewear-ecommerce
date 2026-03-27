@@ -1,5 +1,6 @@
 <?php
-require_once __DIR__ . '/app/functions.php';
+
+
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = trim($_POST['email'] ?? '');
@@ -20,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ];
 
         set_flash('Connexion administrateur réussie.', 'success');
-        redirect('admin/index.php');
+        header('Location: /elitewear/public/');
     }
 
     $stmtUser = db()->prepare("SELECT id, name, email, password_hash FROM users WHERE email = ? LIMIT 1");
@@ -42,10 +43,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     set_flash('Erreur d’identification.', 'error');
-    redirect('login.php');
+    header('Location: /elitewear/public/connexion');
 }
 
-require_once __DIR__ . '/app/partials/header.php';
+require_once '../app/partials/header.php';
 ?>
 
 <section class="container">
@@ -62,4 +63,4 @@ require_once __DIR__ . '/app/partials/header.php';
     </div>
 </section>
 
-<?php require_once __DIR__ . '/app/partials/footer.php'; ?>
+<?php require_once '../app/partials/footer.php'; ?>

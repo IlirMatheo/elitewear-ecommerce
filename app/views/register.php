@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/app/functions.php';
+require_once '../app/functions.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $name = trim($_POST['name'] ?? '');
@@ -36,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     redirect('index.php');
 }
 
-require_once __DIR__ . '/app/partials/header.php';
+require_once '../app/partials/header.php';
 ?>
 
 <section class="container">
@@ -51,4 +51,4 @@ require_once __DIR__ . '/app/partials/header.php';
     </div>
 </section>
 
-<?php require_once __DIR__ . '/app/partials/footer.php'; ?>
+<?php require_once '../app/partials/footer.php'; ?>
